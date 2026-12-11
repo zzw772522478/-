@@ -98,3 +98,203 @@ main { padding-block: 20px 32px; }
 .replay-trend { border: 1px solid var(--ink); background: var(--surface); padding: 10px 12px; }
 .replay-trend-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
 .replay-trend-head h3 { margin: 0; font-size: 13px; }
+.replay-trend-head strong { font-size: 15px; }
+.replay-trend canvas { display: block; width: 100%; height: 75px; }
+.replay-result { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.replay-timeline { width: 100%; margin: 0; accent-color: var(--ink); }
+.replay-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.replay-controls button { padding: 5px 9px; }
+.replay-controls [aria-pressed="true"] { background: var(--accent); color: #15171a; border-color: var(--accent); }
+.replay-detail { padding: 6px 9px; border-left: 3px solid var(--line); background: var(--surface); font-size: 13px; }
+#replay-boost { border-color: var(--replay-boost); }
+.replay-log { border-top: 1px solid var(--ink); }
+.replay-log h3 { margin: 6px 0 2px; font-size: 13px; }
+.replay-log ol { margin: 0; padding: 0; list-style: none; max-height: 224px; overflow-y: auto; font-size: 13px; }
+.replay-log li { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+@media (prefers-color-scheme: dark) {
+  #match-replay { --replay-cell: #303437; --replay-defect: #737985; --replay-boost: #c593ff; --replay-core: #2ee6b8; }
+}
+@media (max-width: 800px) {
+  .replay-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div><p class="brand">曝光领地</p><h1>本地回放</h1></div>
+    <div class="openers">
+      <button type="button" id="choose-folder">选择回放文件夹</button>
+      <button type="button" id="choose-files">打开 JSON</button>
+      <input type="file" id="folder-input" webkitdirectory multiple hidden>
+      <input type="file" id="files-input" accept=".json,application/json" multiple hidden>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="file-picker">
+    <label for="replay-list">回放文件</label>
+    <select id="replay-list" disabled><option>正在加载回放…</option></select>
+    <p id="file-status" role="status"></p>
+  </div>
+  <section id="match-replay" aria-labelledby="replay-title" hidden>
+    <header class="replay-head"><h2 id="replay-title">对局回放</h2><span id="replay-match" class="mono"></span></header>
+    <div class="replay-layout">
+      <div class="replay-board">
+        <canvas id="replay-canvas" role="img" aria-label="对局基板"></canvas>
+        <div class="replay-legend" id="replay-legend"></div>
+      </div>
+      <div class="replay-info">
+        <div class="replay-scores">
+          <div class="replay-side">
+            <strong>蓝方</strong> <span class="mono" data-team></span>
+            <strong class="mono" data-score></strong><p data-state></p><p data-command></p>
+            <div class="replay-composition">
+              <div class="replay-composition-bar" aria-hidden="true"><i data-part="normal"></i><i data-part="key"></i><i data-part="bonus"></i></div>
+              <p class="replay-composition-note" data-composition-note></p>
+            </div>
+            <div class="replay-side-stats">
+              <div class="replay-stat"><span>截断次数</span><b data-cut="0"></b></div>
+              <div class="replay-stat"><span>最大闭合</span><b data-close="0"></b></div>
+            </div>
+          </div>
+          <div class="replay-side">
+            <strong>红方</strong> <span class="mono" data-team></span>
+            <strong class="mono" data-score></strong><p data-state></p><p data-command></p>
+            <div class="replay-composition">
+              <div class="replay-composition-bar" aria-hidden="true"><i data-part="normal"></i><i data-part="key"></i><i data-part="bonus"></i></div>
+              <p class="replay-composition-note" data-composition-note></p>
+            </div>
+            <div class="replay-side-stats">
+              <div class="replay-stat"><span>截断次数</span><b data-cut="1"></b></div>
+              <div class="replay-stat"><span>最大闭合</span><b data-close="1"></b></div>
+            </div>
+          </div>
+        </div>
+        <div class="replay-trend">
+          <div class="replay-trend-head"><h3>分差走势</h3><strong class="mono" id="replay-diff"></strong></div>
+          <canvas id="replay-trend" role="img" aria-label="红蓝分差走势图"></canvas>
+        </div>
+        <div class="replay-result"><span class="mono" id="replay-turn"></span><strong id="replay-result"></strong></div>
+        <input class="replay-timeline" id="replay-seek" type="range" min="0" max="0" value="0" aria-label="跳到回合">
+        <div class="replay-controls" role="group" aria-label="播放控制">
+          <button type="button" id="replay-restart">重新开始</button>
+          <button type="button" id="replay-back" aria-label="后退一回合">◀ 1</button>
+          <button type="button" id="replay-play" class="primary">播放</button>
+          <button type="button" id="replay-next" aria-label="前进一回合">1 ▶</button>
+          <button type="button" data-speed="4" aria-pressed="false" aria-label="每秒 4 回合">4 回合/秒</button>
+          <button type="button" data-speed="12" aria-pressed="true" aria-label="每秒 12 回合">12</button>
+          <button type="button" data-speed="40" aria-pressed="false" aria-label="每秒 40 回合">40</button>
+        </div>
+        <p class="replay-detail" id="replay-boost"></p>
+        <div class="replay-log"><h3>最近事件</h3><ol id="replay-events"></ol></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="./replays/index.js"></script>
+<script>
+// Adapted from contest/service/replay.js for offline playback.
+const replayPlayer = (() => {
+  'use strict';
+  const view = document.getElementById('match-replay');
+  const field = name => document.getElementById('replay-' + name);
+  const canvas = field('canvas');
+  const slider = field('seek');
+  const sideNames = ['蓝方', '红方'];
+  const sideCards = [...view.querySelectorAll('.replay-side')];
+  const speeds = [...view.querySelectorAll('[data-speed]')];
+  const direction = {U: '上', D: '下', L: '左', R: '右'};
+  const offsets = {U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0]};
+  const reasons = {time: '耗时决胜', lead_turns: '领先回合数决胜',
+    crash: '程序退出', errors: '累计错误', startup: '未就绪'};
+  const stageLabels = {prelim: '初赛', finals: '决赛'};
+  const eventText = {
+    close: event => '闭合轮廓，新领地面值 ' + event.gain,
+    cut: () => '切断对手轮廓',
+    selfcut: () => '踩到自身轮廓',
+    crash: () => '撞上缺陷或出界',
+    collide: () => '束斑相撞',
+    down: () => '停机校准',
+    respawn: () => '在校准区重启',
+    bounty: event => (event.comeback ? '逆风截断赏金 +' : '截断赏金 +') + event.total + '（轮廓 ' + event.trail + ' 格）',
+    core_spawn: event => '超频晶核在加速区 ' + (event.zone_idx + 1) + ' 标记点刷新',
+    core_pickup: () => '拾取超频晶核',
+    core_steal: () => '截断夺取超频晶核',
+    core_overload: () => '超频晶核到期过载消散',
+    core_dissipate: () => '超频晶核消散进入冷却',
+    core_bonus: event => '晶核闭合加成 +' + event.bonus,
+    end: () => '对局结束'
+  };
+  let replay, owner, contour, terrain, boostCells, colors;
+  let turn = 0;
+  let speed = 12;
+  let animation = 0;
+  let last = 0;
+
+  function validate(data) {
+    if (data?.version !== 'v1' || !Object.hasOwn(stageLabels, data.stage)) {
+      throw new Error('回放须使用当前赛题规则');
+    }
+    const {map, init, frames, players, result} = data;
+    const size = map?.size;
+    const pair = items => Array.isArray(items) && items.length === 2;
+    const coordinate = items => pair(items) && items.every(value => Number.isInteger(value) && value >= 0 && value < size);
+    const counters = items => pair(items) && items.every(Number.isInteger);
+    const grid = (value, pattern) => typeof value === 'string' && value.length === size ** 2 && pattern.test(value);
+    const state = record => pair(record?.beams) && record.beams.every(beam =>
+      typeof beam?.alive === 'boolean' && Object.hasOwn(direction, beam.dir)) &&
+      pair(record.score) && record.score.every(Number.isFinite) &&
+      counters(record.lead_turns) && counters(record.time_us);
+    if (!Number.isInteger(size) || size < 1 || size > 128 || !Array.isArray(map.terrain) ||
+        map.terrain.length !== size || !map.terrain.every(row => typeof row === 'string' && row.length === size && /^[.#*]+$/.test(row)) ||
+        (map.calib != null && (!pair(map.calib) || !map.calib.every(pair))) ||
+        !pair(players) || !players.every(name => typeof name === 'string') || !state(init) ||
+        !grid(init.owner, /^[.01]+$/) || !grid(init.contour, /^[.01]+$/) ||
+        !Array.isArray(frames) || result?.turns !== frames.length || ![0, 1, null].includes(result.winner)) {
+      throw new Error('回放数据不完整');
+    }
+    if (!counters(result.lead_turns) || !counters(result.time_us) || !Number.isInteger(data.params?.max_turns)) {
+      throw new Error('回放缺少终局计分指标');
+    }
+    const zones = map.boost_zones;
+    const passable = point => coordinate(point) && map.terrain[point[1]][point[0]] !== '#';
+    if (!Array.isArray(zones) || zones.length !== 3 || zones.some(zone => !passable(zone?.marker) ||
+        !Array.isArray(zone.cells) || !zone.cells.every(passable) ||
+        !zone.cells.some(([x, y]) => x === zone.marker[0] && y === zone.marker[1])) ||
+        new Set(zones.map(zone => zone.marker.join(','))).size !== zones.length) {
+      throw new Error('回放缺少有效的地图加速区');
+    }
+    if (frames.some((frame, index) => !state(frame) || frame.turn !== index + 1 ||
+        !Array.isArray(frame.d) || frame.d.some(delta =>
+          !Array.isArray(delta) || !Number.isInteger(delta[0]) || delta[0] < 0 || delta[0] >= size ** 2 ||
+          !['.', '0', '1'].includes(delta[1]) || !['.', '0', '1'].includes(delta[2])))) {
+      throw new Error('回放帧无效');
+    }
+    return new Set(zones.flatMap(zone => zone.cells.map(([x, y]) => y * size + x)));
+  }
+
+  function resetGrid() {
+    owner = [...replay.init.owner];
+    contour = [...replay.init.contour];
+    turn = 0;
+  }
+
+  function seek(target) {
+    if (target < turn) resetGrid();
+    while (turn < target) {
+      for (const [index, nextOwner, nextContour] of replay.frames[turn].d) {
+        owner[index] = nextOwner;
+        contour[index] = nextContour;
+      }
+      turn += 1;
+    }
+    render();
+  }
+
+  function blend(color, background, alpha) {
+    const channels = hex => {
+      const digits = hex.slice(1);
+      const value = parseInt(digits.length === 3 ? digits.replace(/./g, '$&$&') : digits, 16);
+      return [value >> 16 & 255, value >> 8 & 255, value & 255];
+    };
