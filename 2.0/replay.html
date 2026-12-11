@@ -548,3 +548,153 @@ const replayPlayer = (() => {
     }
     const current = series[turn] ?? series[total];
     if (total > 0) {
+      context.strokeStyle = colors.accent;
+      context.lineWidth = 1.5;
+      context.beginPath();
+      context.moveTo(x(turn), padT);
+      context.lineTo(x(turn), padT + plotH);
+      context.stroke();
+    }
+    context.font = '10px ' + mono;
+    context.textBaseline = 'alphabetic';
+    context.fillStyle = colors.ink;
+    context.globalAlpha = .6;
+    const step = 100;
+    const ticks = [];
+    for (let t = 0; t <= total; t += step) ticks.push(t);
+    if (ticks[ticks.length - 1] !== total) ticks.push(total);
+    for (const t of ticks) {
+      context.textAlign = t === 0 ? 'left' : (t === total ? 'right' : 'center');
+      context.fillText(String(t), x(t), height - padB + 12);
+    }
+    context.globalAlpha = 1;
+    const diff = field('diff');
+    diff.style.color = current > 0 ? colors.sides[0] : current < 0 ? colors.sides[1] : colors.ink;
+    diff.textContent = String(Math.abs(current));
+  }
+
+  function render() {
+    const state = replay.frames[turn - 1] ?? replay.init;
+    drawBoard(state);
+    const core = state.finals?.core;
+    sideCards.forEach((card, seat) => {
+      const beam = state.beams[seat];
+      const status = beam.alive ? '（' + beam.x + ', ' + beam.y + '）向' + direction[beam.dir] :
+        '停机校准 · ' + beam.restart_in + ' 回合';
+      card.querySelector('[data-score]').textContent = state.score[seat];
+      const totals = turn === replay.frames.length ? replay.result : state;
+      const corePart = core?.state === 'held' && core.holder === seat ? ' · 持晶核(' + core.hold_left + ')' : '';
+      const details = corePart + ' · 领先 ' + totals.lead_turns[seat] + ' 回合 · 累计 ' + totals.time_us[seat] + ' 微秒';
+      card.querySelector('[data-state]').textContent = status + details;
+      const command = state.cmds?.[seat];
+      const move = typeof command === 'string' && direction[command[0]];
+      const elapsed = state.ms?.[seat];
+      const summary = move ? '指令 ' + move : turn ? '指令 —' : '初始局面';
+      card.querySelector('[data-command]').textContent = summary + (Number.isFinite(elapsed) ? ' · ' + elapsed + ' ms' : '');
+    });
+    renderComposition(state);
+    renderStats();
+    drawTrend();
+    field('boost').textContent = coreSummary(state);
+    field('turn').textContent = '第 ' + turn + ' / ' + replay.frames.length + ' 回合';
+    const {winner, reason} = replay.result;
+    const result = winner !== null ? sideNames[winner] + '获胜' : reason === 'double_loss' ? '双方判负' : '待裁定';
+    field('result').textContent = turn === replay.frames.length ? result + (reasons[reason] ? ' · ' + reasons[reason] : '') : '';
+    renderEvents();
+    syncPlayback();
+  }
+
+  function pause() {
+    cancelAnimationFrame(animation);
+    animation = 0;
+    syncPlayback();
+  }
+
+  function tick(now) {
+    if (now - last >= 1000 / speed) {
+      last = now;
+      seek(turn + 1);
+    }
+    if (turn < replay.frames.length) animation = requestAnimationFrame(tick);
+    else pause();
+  }
+
+  function play() {
+    if (!replay?.frames.length || animation) return;
+    if (turn === replay.frames.length) seek(0);
+    last = performance.now();
+    animation = requestAnimationFrame(tick);
+    syncPlayback();
+  }
+
+  field('play').addEventListener('click', () => animation ? pause() : play());
+  field('restart').addEventListener('click', () => { pause(); seek(0); play(); });
+  field('back').addEventListener('click', () => { pause(); seek(turn - 1); });
+  field('next').addEventListener('click', () => { pause(); seek(turn + 1); });
+  slider.addEventListener('input', () => {
+    const target = Number(slider.value);
+    pause();
+    seek(target);
+  });
+  for (const button of speeds) button.addEventListener('click', () => {
+    speed = Number(button.dataset.speed);
+    for (const choice of speeds) choice.setAttribute('aria-pressed', String(choice === button));
+  });
+  window.addEventListener('resize', () => { if (replay) { drawBoard(replay.frames[turn - 1] ?? replay.init); drawTrend(); } });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (!replay) return;
+    colors = palette();
+    renderLegend();
+    render();
+  });
+
+  return {
+    load(data, label) {
+      const cells = validate(data);
+      pause();
+      replay = data;
+      terrain = replay.map.terrain.join('');
+      boostCells = cells;
+      field('boost').textContent = coreSummary(replay.init);
+      resetGrid();
+      field('match').textContent = label + ' · ' + (replay.map.id || '基板') + ' · ' + (stageLabels[replay.stage] || replay.stage);
+      sideCards.forEach((card, seat) => { card.querySelector('[data-team]').textContent = replay.players[seat]; });
+      slider.max = replay.frames.length;
+      view.hidden = false;
+      colors = palette();
+      renderLegend();
+      render();
+    },
+    clear() {
+      pause();
+      replay = undefined;
+      view.hidden = true;
+    }
+  };
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const list = byId('replay-list');
+  const status = byId('file-status');
+  let files = [];
+  let request = 0;
+
+  function showStatus(message, error = false) {
+    status.textContent = message;
+    status.toggleAttribute('data-error', error);
+  }
+
+  async function loadSelected() {
+    const reading = ++request;
+    const file = files[list.selectedIndex];
+    replayPlayer.clear();
+    if (!file) return;
+    showStatus('正在读取回放…');
+    try {
+      const data = JSON.parse(await file.text());
+      if (reading !== request) return;
+      replayPlayer.load(data, file.name);
+      showStatus('');
