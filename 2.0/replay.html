@@ -698,3 +698,19 @@ const replayPlayer = (() => {
       if (reading !== request) return;
       replayPlayer.load(data, file.name);
       showStatus('');
+      showStatus('');
+    } catch (error) {
+      if (reading !== request) return;
+      replayPlayer.clear();
+      showStatus(error instanceof SyntaxError ? '文件不是有效的 JSON。' : '无法打开回放。' + error.message, true);
+    }
+  }
+
+  function showFiles(available, emptyMessage) {
+    files = available;
+    list.replaceChildren();
+    for (const file of files) {
+      const option = new Option(file.name);
+      option.title = file.webkitRelativePath || file.name;
+      list.add(option);
+    }
