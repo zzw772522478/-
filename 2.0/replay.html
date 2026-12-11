@@ -714,3 +714,13 @@ const replayPlayer = (() => {
       option.title = file.webkitRelativePath || file.name;
       list.add(option);
     }
+    if (files.length) {
+      list.selectedIndex = 0;
+      loadSelected();
+    } else {
+      ++request;
+      replayPlayer.clear();
+      list.add(new Option('没有回放文件'));
+      showStatus(emptyMessage);
+    }
+  }
