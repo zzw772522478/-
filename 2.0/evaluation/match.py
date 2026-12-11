@@ -11,7 +11,12 @@ from arena import Arena, NEXT
 
 ROOT = Path(__file__).resolve().parent
 # Fixed before tuning. Development and selection have disjoint seeds.
-SEEDS = {"dev": [23011, 23012, 23013], "holdout": [701913, 821541, 930871]}
+SEEDS = {
+    "dev": [23011, 23012, 23013],
+    "holdout": [701913, 821541, 930871],
+    "next-dev": [147211, 258322, 369433],
+    "next-holdout": [513631, 682557, 749869],
+}
 
 
 def distances(grid, start):
@@ -102,6 +107,7 @@ async def game(names, seed, style):
     arena = Arena(terrain,spawns,zones,seed)
     processes = []
     errors, times, peak = [0,0],[0,0],[0,0]
+    pickups, steals, bounty, holder_turns = [0,0],[0,0],[0,0],[0,0]
     try:
         for name in names:
             p = await asyncio.create_subprocess_exec(str(ROOT/"build"/(name+".exe")),
@@ -135,7 +141,20 @@ async def game(names, seed, style):
                 peak[s] = max(peak[s],us)
                 moves.append(reply if valid else arena.direction[s])
             if max(errors)<10:
+                # The preparation phase can award a pickup at the spawn marker.
+                for event in arena.events:
+                    if event["turn"] == arena.turn and event["type"] == "core_pickup":
+                        pickups[event["seat"]] += 1
+                if arena.holder >= 0:
+                    holder_turns[arena.holder] += 1
                 arena.step(moves)
+                for event in arena.events:
+                    if event["type"] == "core_pickup":
+                        pickups[event["seat"]] += 1
+                    elif event["type"] == "core_steal":
+                        steals[event["seat"]] += 1
+                    elif event["type"] == "bounty":
+                        bounty[event["seat"]] += event["amount"]
                 settled += 1
         keys = [(arena.score[s],arena.lead[s],-times[s]) for s in range(2)]
         if max(errors)>=10:
@@ -144,7 +163,9 @@ async def game(names, seed, style):
             winner = None if keys[0]==keys[1] else int(keys[1]>keys[0])
         return dict(seed=seed,names=names,winner=None if winner is None else names[winner],
                     settled=settled,errors=errors,score=arena.score,bonus=arena.bonus,
-                    lead=arena.lead,time_us=times,peak_us=peak)
+                    lead=arena.lead,time_us=times,peak_us=peak, pickups=pickups, steals=steals,
+                    holder_turns=holder_turns, bounty=bounty,
+                    core_bonus=[arena.bonus[s]-bounty[s] for s in range(2)])
     finally:
         for p in processes:
             if p.returncode is None: p.kill()
