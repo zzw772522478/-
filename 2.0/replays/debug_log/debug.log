@@ -1,0 +1,10 @@
+[YYCORE3] t=1 seat=0 api=object events=unavailable ev=none raw=cooldown zone=-1 rawxy=-1,-1 rawh=-1 rawleft=0 rawwait=119 src=core state=cooldown xy=-1,-1 h=-1 left=0 wait=119
+[YYCORE3] t=1 seat=1 api=object events=unavailable ev=none raw=cooldown zone=-1 rawxy=-1,-1 rawh=-1 rawleft=0 rawwait=119 src=core state=cooldown xy=-1,-1 h=-1 left=0 wait=119
+[YYCORE3] t=100 seat=0 api=object events=unavailable ev=none raw=forecast zone=0 rawxy=29,31 rawh=-1 rawleft=0 rawwait=20 src=core state=forecast xy=29,31 h=-1 left=0 wait=20
+[YYCORE3] t=120 seat=0 api=object events=unavailable ev=none raw=on_ground zone=0 rawxy=29,31 rawh=-1 rawleft=0 rawwait=0 src=core state=on_ground xy=29,31 h=-1 left=0 wait=0
+[YYCORE3] t=150 seat=0 api=object events=unavailable ev=none raw=on_ground zone=0 rawxy=29,31 rawh=-1 rawleft=0 rawwait=0 src=core state=on_ground xy=29,31 h=-1 left=0 wait=0
+[YYCORE3] t=100 seat=1 api=object events=unavailable ev=none raw=forecast zone=0 rawxy=29,31 rawh=-1 rawleft=0 rawwait=20 src=core state=forecast xy=29,31 h=-1 left=0 wait=20
+[YYCORE3] t=120 seat=1 api=object events=unavailable ev=none raw=on_ground zone=0 rawxy=29,31 rawh=-1 rawleft=0 rawwait=0 src=core state=on_ground xy=29,31 h=-1 left=0 wait=0
+[YYCORE3] t=150 seat=1 api=object events=unavailable ev=none raw=on_ground zone=0 rawxy=29,31 rawh=-1 rawleft=0 rawwait=0 src=core state=on_ground xy=29,31 h=-1 left=0 wait=0
+[YYCORE3] t=171 seat=1 api=object events=unavailable ev=none raw=held zone=-1 rawxy=28,31 rawh=1 rawleft=50 rawwait=0 src=core state=held xy=28,31 h=1 left=50 wait=0
+[YYCORE3] t=231 seat=0 api=object events=unavailable ev=none raw=held zone=-1 rawxy=30,31 rawh=0 rawleft=50 rawwait=0 src=core state=held xy=30,31 h=0 left=50 wait=0
