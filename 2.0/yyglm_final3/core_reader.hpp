@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <cstdio>
 #include <iterator>
 #include <optional>
 #include <string>
@@ -49,17 +48,16 @@ template<class T> std::string field_state(const T&,long) { return {}; }
 struct CoreInput {
     CoreSnapshot core;
     int zone=-1;
-    const char *api="no-finals", *events="unavailable";
+    bool has_events=false;
 };
 template<class F> auto read_object(const F& f, CoreInput& in,int) -> decltype(present(f.core),void()) {
     const auto* c=present(f.core);
-    if (!c) { in.api="empty-core"; return; }
-    in.api="object";
+    if (!c) return;
     in.core={field_state(*c,0),field_holder(*c,0),field_hold_left(*c,0),
              field_respawn_in(*c,0),field_pos(*c,0)};
     in.zone=field_zone_idx(*c,0);
 }
-template<class F> void read_object(const F&,CoreInput& in,long) { in.api="no-core"; }
+template<class F> void read_object(const F&,CoreInput&,long) {}
 template<class E> auto event_kind(const E& e,int) -> decltype(std::string(e.t)) { return std::string(e.t); }
 template<class E> auto event_kind(const E& e,long) -> decltype(std::string(e.type)) { return std::string(e.type); }
 struct EventHistory {
@@ -70,14 +68,13 @@ struct EventHistory {
 template<class F,class Apply> auto read_events(const F& f,CoreInput& in,Apply apply,int)
     -> decltype(event_kind(*std::begin(*present(f.events)),0),void()) {
     auto events=present(f.events);
-    in.events=events ? "available" : "empty-optional";
+    in.has_events=events!=nullptr;
     if(events) for(const auto& e:*events) apply(e,event_kind(e,0));
 }
 template<class F,class Apply> void read_events(const F&,CoreInput&,Apply,long) {}
 template<class S,class Apply> auto read_input(const S& s,Apply apply,int) -> decltype(present(s.finals),CoreInput{}) {
     CoreInput in;
     if(auto f=present(s.finals)) { read_object(*f,in,0); read_events(*f,in,apply,0); }
-    else in.api="empty-finals";
     return in;
 }
 template<class S,class Apply> CoreInput read_input(const S&,Apply,long) { return {}; }
@@ -94,8 +91,6 @@ class CoreReader {
     std::array<int,2> old_{-1,-1};
     std::vector<std::string> old_line_;
     int last_=0;
-    int seat_, previous_holder_=-1, logs_=0;
-    bool logged_holder_=false, logged_transfer_=false;
     EventHistory history_;
     static int cell(int x,int y){return y*41+x;}
     int marker(int zone) const {
@@ -104,83 +99,63 @@ class CoreReader {
         return cell(p.x,p.y);
     }
 public:
-    explicit CoreReader(const bot_sdk::InitState& init):map_(init.map),seat_(init.seat){}
+    explicit CoreReader(const bot_sdk::InitState& init):map_(init.map){}
     template<class S> CoreSnapshot read(const S& s) {
         const int t=s.turn;
         if(last_+1!=t) history_={};
         auto marker_pos=[&](int z) -> bot_sdk::Point {
             return z>=0 && z<int(map_.boost_zones().size()) ? map_.boost_zones()[z].marker : bot_sdk::Point{-1,-1};
         };
-        const char* event="none";
         auto in=read_input(s,[&](const auto& e,const std::string& kind) {
             int et=field_turn(e,0), player=field_s(e,0);
             if(player<0) player=field_seat(e,0);
             if(et!=t && et!=t-1) return;
             if((kind=="core_pickup" || kind=="core_steal") && player!=0 && player!=1) {
-                history_={}; event="missing-seat";
+                history_={};
             } else if(kind=="core_pickup") {
-                history_={}; history_.holder=player; history_.until=t+50; event="pickup";
+                history_={}; history_.holder=player; history_.until=t+50;
             } else if(kind=="core_steal") {
-                history_.holder=player; history_.ground=false; event="steal";
+                history_.holder=player; history_.ground=false;
             } else if(kind=="core_overload" || kind=="core_dissipate") {
-                history_={}; history_.next_spawn=et+41; event="end";
+                history_={}; history_.next_spawn=et+41;
             } else if(kind=="core_spawn") {
                 history_={}; history_.ground=true; history_.pos=field_pos(e,0);
                 if(!on_map(history_.pos)) history_.pos=marker_pos(field_zone_idx(e,0));
-                event="spawn";
             }
         },0);
         // Advance public movement history even when a direct snapshot is available.
         CoreSnapshot result=infer(s);
-        const char* src=result.state.empty() ? "unknown" : "movement";
         auto& c=in.core;
         auto pos=on_map(c.pos) ? c.pos : marker_pos(in.zone);
-        if(std::string(in.events)!="available") history_={};
+        if(!in.has_events) history_={};
         if(history_.holder>=0 && history_.until>t) {
             int h=history_.holder;
-            result={"held",h,history_.until-t,0,{s.beams[h].x,s.beams[h].y}}; src="events";
+            result={"held",h,history_.until-t,0,{s.beams[h].x,s.beams[h].y}};
         } else if(history_.holder>=0 && history_.until==0 && s.beams[history_.holder].alive) {
             int h=history_.holder;
             result={"held",h,result.holder==h ? result.hold_left : 0,0,{s.beams[h].x,s.beams[h].y}};
-            src="events-partial";
         } else if(history_.ground && on_map(history_.pos)) {
-            result={"on_ground",-1,0,0,history_.pos}; src="events";
+            result={"on_ground",-1,0,0,history_.pos};
         } else if(history_.next_spawn>t) {
             const int wait=history_.next_spawn-t;
             const auto forecast_pos=wait<=20 && result.state=="forecast" ? result.pos : bot_sdk::Point{-1,-1};
             result={wait<=20?"forecast":"cooldown",-1,0,wait,forecast_pos};
-            src=wait<=20 ? "events-timer" : "events";
         }
         if((c.state=="held" || (c.state.empty() && c.hold_left>0)) && (c.holder==0 || c.holder==1)) {
             int h=c.holder;
             int left=c.hold_left>0 ? c.hold_left : result.holder==h ? result.hold_left : 0;
             result={"held",h,left,0,{s.beams[h].x,s.beams[h].y}};
-            src=c.hold_left>0 ? "core" : "core-partial";
             history_={}; history_.holder=h; history_.until=left>0 ? t+left : 0;
         } else if(c.state=="forecast" || c.state=="on_ground") {
-            bool from_input=on_map(pos);
-            if(!from_input && result.state==c.state) pos=result.pos;
+            if(!on_map(pos) && result.state==c.state) pos=result.pos;
             int wait=c.respawn_in>=0 ? c.respawn_in : result.state==c.state ? result.respawn_in : 0;
             result={c.state,-1,0,wait,pos};
-            src=on_map(c.pos) ? "core" : from_input ? "core-zone" : "core-partial";
             history_={};
             if(c.state=="on_ground") { history_.ground=true; history_.pos=pos; }
         } else if(c.state=="cooldown" && c.respawn_in>0) {
-            result={"cooldown",-1,0,c.respawn_in,{-1,-1}}; src="core";
+            result={"cooldown",-1,0,c.respawn_in,{-1,-1}};
             history_={}; history_.next_spawn=t+c.respawn_in;
         }
-        bool held=result.holder>=0;
-        bool first=held && !logged_holder_;
-        bool transfer=held && previous_holder_>=0 && previous_holder_!=result.holder && !logged_transfer_;
-        if(logs_<6 && (t==1 || t==100 || t==120 || t==150 || first || transfer)) {
-            std::fprintf(stderr,"[YYCORE3] t=%d seat=%d api=%s events=%s ev=%s raw=%s zone=%d rawxy=%d,%d rawh=%d rawleft=%d rawwait=%d src=%s state=%s xy=%d,%d h=%d left=%d wait=%d\n",
-                t,seat_,in.api,in.events,event,c.state.empty()?"-":c.state.c_str(),in.zone,c.pos.x,c.pos.y,
-                c.holder,c.hold_left,c.respawn_in,
-                src,result.state.empty()?"unknown":result.state.c_str(),result.pos.x,result.pos.y,
-                result.holder,result.hold_left,result.respawn_in);
-            ++logs_;
-        }
-        logged_holder_|=held; logged_transfer_|=transfer; previous_holder_=result.holder;
         return result;
     }
 private:
