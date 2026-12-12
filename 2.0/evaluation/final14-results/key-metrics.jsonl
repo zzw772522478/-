@@ -1,0 +1,8 @@
+{"run": 44231, "start": 100, "bot": "f13_7", "n": 1, "held": 0, "death": 0, "spawn_opp": 1, "core_pickup_opp": 1, "score": -11}
+{"run": 44231, "start": 100, "bot": "f14_3", "n": 1, "held": 0, "death": 0, "spawn_opp": 1, "core_pickup_opp": 1, "score": -11}
+{"run": 44232, "start": 205, "bot": "f13_7", "n": 1, "held": 0, "death": 1, "score": -12}
+{"run": 44232, "start": 205, "bot": "f14_3", "n": 1, "held": 0, "death": 0, "spawn_opp": 1, "core_pickup_opp": 1, "score": -12}
+{"run": 44232, "start": 230, "bot": "f13_7", "n": 1, "held": 0, "death": 1, "score": 0}
+{"run": 44232, "start": 230, "bot": "f14_3", "n": 1, "held": 3, "death": 0, "core_pickup_opp": 1, "core_steal": 1, "score": -74}
+{"run": 44250, "start": 120, "bot": "f13_7", "n": 1, "held": 1, "death": 1, "core_pickup": 1, "core_steal_opp": 1, "score": -16}
+{"run": 44250, "start": 120, "bot": "f14_3", "n": 1, "held": 0, "death": 1, "score": -16}

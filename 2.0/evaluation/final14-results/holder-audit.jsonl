@@ -1,0 +1,6 @@
+{"run": "run-44225", "seat": 1, "us": {}, "opponent": {"turns": 150, "trail": 115, "close": 10, "reach": 0, "viable": 0}, "opportunities": []}
+{"run": "run-44226", "seat": 0, "us": {}, "opponent": {"turns": 150, "trail": 119, "close": 13, "reach": 0, "viable": 0}, "opportunities": []}
+{"run": "run-44231", "seat": 0, "us": {"turns": 22, "trail": 12, "close": 1, "reach": 1, "viable": 1}, "opponent": {"turns": 252, "trail": 175, "close": 17, "reach": 0, "viable": 0}, "opportunities": [{"turn": 412, "holder": 0, "attacker": 1, "candidates": ["R"], "played": "R"}]}
+{"run": "run-44232", "seat": 1, "us": {"turns": 50, "trail": 37, "close": 4, "reach": 0, "viable": 0}, "opponent": {"turns": 200, "trail": 134, "close": 12, "reach": 0, "viable": 0}, "opportunities": []}
+{"run": "run-44249", "seat": 0, "us": {"turns": 46, "trail": 35, "close": 2, "reach": 1, "viable": 1}, "opponent": {"turns": 204, "trail": 138, "close": 14, "reach": 0, "viable": 0}, "opportunities": [{"turn": 267, "holder": 0, "attacker": 1, "candidates": ["L"], "played": "L"}]}
+{"run": "run-44250", "seat": 1, "us": {"turns": 1, "trail": true, "close": 0, "reach": 1, "viable": 1}, "opponent": {"turns": 268, "trail": 171, "close": 16, "reach": 0, "viable": 0}, "opportunities": [{"turn": 125, "holder": 1, "attacker": 0, "candidates": ["U"], "played": "U"}]}
