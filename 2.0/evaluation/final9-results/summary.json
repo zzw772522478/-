@@ -1,0 +1,1238 @@
+{
+  "branches": {
+    "yyglm_final8": {
+      "us": 2,
+      "net_change": 0,
+      "changed": 0,
+      "them": 9,
+      "none": 1
+    },
+    "f9_0": {
+      "us": 2,
+      "net_change": 19,
+      "changed": 1,
+      "them": 9,
+      "none": 1
+    },
+    "f9_1": {
+      "us": 2,
+      "net_change": 15,
+      "changed": 2,
+      "them": 9,
+      "none": 1
+    },
+    "f9_2": {
+      "us": 3,
+      "net_change": -25,
+      "changed": 3,
+      "them": 8,
+      "none": 1
+    },
+    "f9_3": {
+      "us": 3,
+      "net_change": -25,
+      "changed": 3,
+      "them": 8,
+      "none": 1
+    }
+  },
+  "comparisons": {
+    "branches.jsonl": {
+      "yyglm_final8__f9_0": {
+        "cases": 12,
+        "old_ours": 2,
+        "old_theirs": 9,
+        "new_ours": 2,
+        "new_theirs": 9,
+        "different": 1,
+        "before_forecast": 0,
+        "net": 19,
+        "better": 1,
+        "same": 11
+      },
+      "f9_0__f9_1": {
+        "cases": 12,
+        "old_ours": 2,
+        "old_theirs": 9,
+        "new_ours": 2,
+        "new_theirs": 9,
+        "different": 1,
+        "before_forecast": 1,
+        "net": -4,
+        "same": 11,
+        "worse": 1
+      },
+      "f9_0__f9_2": {
+        "cases": 12,
+        "old_ours": 2,
+        "old_theirs": 9,
+        "new_ours": 3,
+        "new_theirs": 8,
+        "different": 2,
+        "before_forecast": 0,
+        "net": -44,
+        "same": 10,
+        "better": 1,
+        "worse": 1
+      },
+      "f9_1__f9_3": {
+        "cases": 12,
+        "old_ours": 2,
+        "old_theirs": 9,
+        "new_ours": 3,
+        "new_theirs": 8,
+        "different": 2,
+        "before_forecast": 0,
+        "net": -40,
+        "same": 10,
+        "better": 1,
+        "worse": 1
+      }
+    },
+    "long.jsonl": {
+      "yyglm_final8__f9_0": {
+        "cases": 3,
+        "old_ours": 1,
+        "old_theirs": 2,
+        "new_ours": 1,
+        "new_theirs": 2,
+        "different": 1,
+        "before_forecast": 0,
+        "net": 34,
+        "better": 1,
+        "same": 2
+      },
+      "f9_0__f9_1": {
+        "cases": 3,
+        "old_ours": 1,
+        "old_theirs": 2,
+        "new_ours": 1,
+        "new_theirs": 2,
+        "different": 1,
+        "before_forecast": 1,
+        "net": -17,
+        "same": 2,
+        "worse": 1
+      },
+      "f9_0__f9_2": {
+        "cases": 3,
+        "old_ours": 1,
+        "old_theirs": 2,
+        "new_ours": 2,
+        "new_theirs": 1,
+        "different": 2,
+        "before_forecast": 0,
+        "net": 1043,
+        "same": 1,
+        "better": 2
+      },
+      "f9_1__f9_3": {
+        "cases": 3,
+        "old_ours": 1,
+        "old_theirs": 2,
+        "new_ours": 2,
+        "new_theirs": 1,
+        "different": 2,
+        "before_forecast": 0,
+        "net": 1060,
+        "same": 1,
+        "better": 2
+      }
+    },
+    "second.jsonl": {
+      "yyglm_final8__f9_0": {
+        "cases": 20,
+        "old_ours": 7,
+        "old_theirs": 9,
+        "new_ours": 6,
+        "new_theirs": 9,
+        "different": 3,
+        "before_forecast": 0,
+        "net": -114,
+        "same": 19,
+        "worse": 1
+      },
+      "f9_0__f9_1": {
+        "cases": 20,
+        "old_ours": 6,
+        "old_theirs": 9,
+        "new_ours": 7,
+        "new_theirs": 9,
+        "different": 4,
+        "before_forecast": 3,
+        "net": -131,
+        "same": 17,
+        "worse": 3
+      }
+    }
+  },
+  "dev": [
+    {
+      "bot": "f9_0",
+      "opponent": "f7_fixed",
+      "win": 6,
+      "timed_win": 6,
+      "net": 4740,
+      "peak": 54055,
+      "errors": 0,
+      "short": 0,
+      "pickups": 17,
+      "opp_pickups": 7,
+      "core_bonus": 1553,
+      "opp_core_bonus": 439,
+      "bounty": 220,
+      "opp_bounty": 8,
+      "holder_turns": 786,
+      "opp_holder_turns": 294,
+      "steals": 2,
+      "opp_steals": 0,
+      "positive_maps": 3,
+      "complete": true,
+      "margins": {
+        "420271": [
+          942,
+          935
+        ],
+        "139571": [
+          517,
+          1490
+        ],
+        "785629": [
+          387,
+          469
+        ]
+      }
+    },
+    {
+      "bot": "f9_0",
+      "opponent": "teamyycpp",
+      "win": 5,
+      "timed_win": 5,
+      "net": 2374,
+      "peak": 52527,
+      "errors": 0,
+      "short": 0,
+      "pickups": 7,
+      "opp_pickups": 1,
+      "core_bonus": 513,
+      "opp_core_bonus": 0,
+      "bounty": 182,
+      "opp_bounty": 10,
+      "holder_turns": 314,
+      "opp_holder_turns": 2,
+      "steals": 0,
+      "opp_steals": 0,
+      "loss": 1,
+      "negative_maps": 1,
+      "positive_maps": 2,
+      "complete": true,
+      "margins": {
+        "139571": [
+          558,
+          -592
+        ],
+        "420271": [
+          1310,
+          82
+        ],
+        "785629": [
+          751,
+          265
+        ]
+      }
+    },
+    {
+      "bot": "f9_0",
+      "opponent": "yyglm_final8",
+      "loss": 4,
+      "timed_win": 2,
+      "net": -1368,
+      "peak": 83525,
+      "errors": 0,
+      "short": 0,
+      "pickups": 8,
+      "opp_pickups": 16,
+      "core_bonus": 645,
+      "opp_core_bonus": 1196,
+      "bounty": 60,
+      "opp_bounty": 174,
+      "holder_turns": 390,
+      "opp_holder_turns": 683,
+      "steals": 0,
+      "opp_steals": 0,
+      "win": 2,
+      "negative_maps": 2,
+      "level_maps": 1,
+      "complete": true,
+      "margins": {
+        "139571": [
+          -1076,
+          68
+        ],
+        "420271": [
+          6,
+          -6
+        ],
+        "785629": [
+          -18,
+          -342
+        ]
+      }
+    },
+    {
+      "bot": "f9_1",
+      "opponent": "f7_fixed",
+      "win": 6,
+      "timed_win": 6,
+      "net": 5126,
+      "peak": 59843,
+      "errors": 0,
+      "short": 0,
+      "pickups": 18,
+      "opp_pickups": 7,
+      "core_bonus": 1653,
+      "opp_core_bonus": 439,
+      "bounty": 208,
+      "opp_bounty": 8,
+      "holder_turns": 828,
+      "opp_holder_turns": 294,
+      "steals": 2,
+      "opp_steals": 0,
+      "positive_maps": 3,
+      "complete": true,
+      "margins": {
+        "420271": [
+          942,
+          935
+        ],
+        "785629": [
+          387,
+          469
+        ],
+        "139571": [
+          903,
+          1490
+        ]
+      }
+    },
+    {
+      "bot": "f9_1",
+      "opponent": "teamyycpp",
+      "win": 5,
+      "timed_win": 5,
+      "net": 3552,
+      "peak": 65236,
+      "errors": 0,
+      "short": 0,
+      "pickups": 8,
+      "opp_pickups": 1,
+      "core_bonus": 682,
+      "opp_core_bonus": 0,
+      "bounty": 254,
+      "opp_bounty": 10,
+      "holder_turns": 364,
+      "opp_holder_turns": 2,
+      "steals": 0,
+      "opp_steals": 0,
+      "loss": 1,
+      "positive_maps": 3,
+      "complete": true,
+      "margins": {
+        "420271": [
+          1310,
+          82
+        ],
+        "139571": [
+          1736,
+          -592
+        ],
+        "785629": [
+          751,
+          265
+        ]
+      }
+    },
+    {
+      "bot": "f9_1",
+      "opponent": "yyglm_final8",
+      "win": 4,
+      "timed_win": 4,
+      "net": 473,
+      "peak": 69277,
+      "errors": 0,
+      "short": 0,
+      "pickups": 12,
+      "opp_pickups": 12,
+      "core_bonus": 882,
+      "opp_core_bonus": 1082,
+      "bounty": 68,
+      "opp_bounty": 118,
+      "holder_turns": 590,
+      "opp_holder_turns": 513,
+      "steals": 0,
+      "opp_steals": 0,
+      "loss": 2,
+      "level_maps": 1,
+      "negative_maps": 1,
+      "positive_maps": 1,
+      "complete": true,
+      "margins": {
+        "420271": [
+          6,
+          -6
+        ],
+        "139571": [
+          -886,
+          830
+        ],
+        "785629": [
+          411,
+          118
+        ]
+      }
+    },
+    {
+      "bot": "f9_2",
+      "opponent": "f7_fixed",
+      "loss": 2,
+      "timed_win": 4,
+      "net": 2216,
+      "peak": 59995,
+      "errors": 0,
+      "short": 0,
+      "pickups": 16,
+      "opp_pickups": 7,
+      "core_bonus": 1377,
+      "opp_core_bonus": 636,
+      "bounty": 168,
+      "opp_bounty": 8,
+      "holder_turns": 767,
+      "opp_holder_turns": 327,
+      "steals": 1,
+      "opp_steals": 0,
+      "win": 4,
+      "positive_maps": 3,
+      "complete": true,
+      "margins": {
+        "139571": [
+          -536,
+          1162
+        ],
+        "420271": [
+          -9,
+          935
+        ],
+        "785629": [
+          326,
+          338
+        ]
+      }
+    },
+    {
+      "bot": "f9_2",
+      "opponent": "teamyycpp",
+      "win": 4,
+      "timed_win": 4,
+      "net": 2805,
+      "peak": 70129,
+      "errors": 0,
+      "short": 0,
+      "pickups": 10,
+      "opp_pickups": 1,
+      "core_bonus": 704,
+      "opp_core_bonus": 0,
+      "bounty": 240,
+      "opp_bounty": 22,
+      "holder_turns": 458,
+      "opp_holder_turns": 2,
+      "steals": 0,
+      "opp_steals": 0,
+      "loss": 2,
+      "positive_maps": 3,
+      "complete": true,
+      "margins": {
+        "139571": [
+          1590,
+          -191
+        ],
+        "420271": [
+          972,
+          184
+        ],
+        "785629": [
+          301,
+          -51
+        ]
+      }
+    },
+    {
+      "bot": "f9_2",
+      "opponent": "yyglm_final8",
+      "win": 3,
+      "timed_win": 3,
+      "net": -1162,
+      "peak": 66619,
+      "errors": 0,
+      "short": 0,
+      "pickups": 13,
+      "opp_pickups": 13,
+      "core_bonus": 831,
+      "opp_core_bonus": 1099,
+      "bounty": 28,
+      "opp_bounty": 160,
+      "holder_turns": 566,
+      "opp_holder_turns": 517,
+      "steals": 0,
+      "opp_steals": 1,
+      "loss": 3,
+      "negative_maps": 3,
+      "complete": true,
+      "margins": {
+        "420271": [
+          6,
+          -382
+        ],
+        "139571": [
+          -970,
+          528
+        ],
+        "785629": [
+          273,
+          -617
+        ]
+      }
+    },
+    {
+      "bot": "f9_3",
+      "opponent": "f7_fixed",
+      "loss": 2,
+      "timed_win": 4,
+      "net": 2393,
+      "peak": 56979,
+      "errors": 0,
+      "short": 0,
+      "pickups": 16,
+      "opp_pickups": 8,
+      "core_bonus": 1440,
+      "opp_core_bonus": 674,
+      "bounty": 192,
+      "opp_bounty": 8,
+      "holder_turns": 804,
+      "opp_holder_turns": 377,
+      "steals": 1,
+      "opp_steals": 0,
+      "win": 4,
+      "positive_maps": 3,
+      "complete": true,
+      "margins": {
+        "139571": [
+          -536,
+          1208
+        ],
+        "420271": [
+          -9,
+          935
+        ],
+        "785629": [
+          457,
+          338
+        ]
+      }
+    },
+    {
+      "bot": "f9_3",
+      "opponent": "teamyycpp",
+      "win": 5,
+      "timed_win": 5,
+      "net": 4370,
+      "peak": 62234,
+      "errors": 0,
+      "short": 0,
+      "pickups": 11,
+      "opp_pickups": 1,
+      "core_bonus": 849,
+      "opp_core_bonus": 0,
+      "bounty": 354,
+      "opp_bounty": 22,
+      "holder_turns": 508,
+      "opp_holder_turns": 2,
+      "steals": 0,
+      "opp_steals": 0,
+      "loss": 1,
+      "positive_maps": 3,
+      "complete": true,
+      "margins": {
+        "139571": [
+          1590,
+          -191
+        ],
+        "420271": [
+          972,
+          184
+        ],
+        "785629": [
+          910,
+          905
+        ]
+      }
+    },
+    {
+      "bot": "f9_3",
+      "opponent": "yyglm_final8",
+      "loss": 3,
+      "timed_win": 3,
+      "net": -1430,
+      "peak": 58322,
+      "errors": 0,
+      "short": 0,
+      "pickups": 10,
+      "opp_pickups": 12,
+      "core_bonus": 797,
+      "opp_core_bonus": 1201,
+      "bounty": 32,
+      "opp_bounty": 108,
+      "holder_turns": 500,
+      "opp_holder_turns": 513,
+      "steals": 0,
+      "opp_steals": 0,
+      "win": 3,
+      "negative_maps": 3,
+      "complete": true,
+      "margins": {
+        "139571": [
+          -970,
+          631
+        ],
+        "420271": [
+          6,
+          -747
+        ],
+        "785629": [
+          411,
+          -761
+        ]
+      }
+    },
+    {
+      "bot": "yyglm_final8",
+      "opponent": "f7_fixed",
+      "win": 6,
+      "timed_win": 6,
+      "net": 4238,
+      "peak": 56995,
+      "errors": 0,
+      "short": 0,
+      "pickups": 16,
+      "opp_pickups": 6,
+      "core_bonus": 1509,
+      "opp_core_bonus": 424,
+      "bounty": 214,
+      "opp_bounty": 8,
+      "holder_turns": 720,
+      "opp_holder_turns": 269,
+      "steals": 1,
+      "opp_steals": 0,
+      "positive_maps": 3,
+      "complete": true,
+      "margins": {
+        "420271": [
+          840,
+          935
+        ],
+        "785629": [
+          269,
+          469
+        ],
+        "139571": [
+          517,
+          1208
+        ]
+      }
+    },
+    {
+      "bot": "yyglm_final8",
+      "opponent": "teamyycpp",
+      "win": 5,
+      "timed_win": 5,
+      "net": 2852,
+      "peak": 64038,
+      "errors": 0,
+      "short": 0,
+      "pickups": 11,
+      "opp_pickups": 1,
+      "core_bonus": 717,
+      "opp_core_bonus": 0,
+      "bounty": 250,
+      "opp_bounty": 10,
+      "holder_turns": 422,
+      "opp_holder_turns": 2,
+      "steals": 0,
+      "opp_steals": 0,
+      "loss": 1,
+      "negative_maps": 1,
+      "positive_maps": 2,
+      "complete": true,
+      "margins": {
+        "139571": [
+          558,
+          -592
+        ],
+        "420271": [
+          1310,
+          82
+        ],
+        "785629": [
+          751,
+          743
+        ]
+      }
+    }
+  ],
+  "test": [
+    {
+      "bot": "f9_0",
+      "opponent": "f7_fixed",
+      "win": 11,
+      "timed_win": 11,
+      "net": 6641,
+      "peak": 57709,
+      "errors": 0,
+      "short": 0,
+      "pickups": 21,
+      "opp_pickups": 8,
+      "core_bonus": 2011,
+      "opp_core_bonus": 414,
+      "bounty": 532,
+      "opp_bounty": 74,
+      "holder_turns": 1095,
+      "opp_holder_turns": 304,
+      "steals": 4,
+      "opp_steals": 0,
+      "loss": 1,
+      "positive_maps": 6,
+      "complete": true,
+      "margins": {
+        "180419": [
+          607,
+          554
+        ],
+        "293821": [
+          593,
+          -216
+        ],
+        "375137": [
+          18,
+          754
+        ],
+        "563887": [
+          1134,
+          591
+        ],
+        "692813": [
+          1507,
+          357
+        ],
+        "916421": [
+          264,
+          478
+        ]
+      }
+    },
+    {
+      "bot": "f9_0",
+      "opponent": "teamyycpp",
+      "win": 11,
+      "timed_win": 11,
+      "net": 10623,
+      "peak": 52572,
+      "errors": 0,
+      "short": 0,
+      "pickups": 28,
+      "opp_pickups": 3,
+      "core_bonus": 1961,
+      "opp_core_bonus": 125,
+      "bounty": 1138,
+      "opp_bounty": 24,
+      "holder_turns": 1408,
+      "opp_holder_turns": 59,
+      "steals": 1,
+      "opp_steals": 0,
+      "loss": 1,
+      "positive_maps": 6,
+      "complete": true,
+      "margins": {
+        "293821": [
+          1649,
+          281
+        ],
+        "180419": [
+          494,
+          1341
+        ],
+        "375137": [
+          1003,
+          1109
+        ],
+        "563887": [
+          35,
+          1120
+        ],
+        "692813": [
+          1613,
+          1226
+        ],
+        "916421": [
+          763,
+          -11
+        ]
+      }
+    },
+    {
+      "bot": "f9_0",
+      "opponent": "yyglm_final8",
+      "win": 5,
+      "timed_win": 6,
+      "net": 937,
+      "peak": 69400,
+      "errors": 0,
+      "short": 0,
+      "pickups": 11,
+      "opp_pickups": 10,
+      "core_bonus": 921,
+      "opp_core_bonus": 833,
+      "bounty": 108,
+      "opp_bounty": 104,
+      "holder_turns": 550,
+      "opp_holder_turns": 500,
+      "steals": 0,
+      "opp_steals": 0,
+      "loss": 5,
+      "tie": 2,
+      "level_maps": 5,
+      "positive_maps": 1,
+      "complete": true,
+      "margins": {
+        "293821": [
+          92,
+          -92
+        ],
+        "180419": [
+          -236,
+          236
+        ],
+        "375137": [
+          0,
+          0
+        ],
+        "563887": [
+          -397,
+          1334
+        ],
+        "692813": [
+          1442,
+          -1442
+        ],
+        "916421": [
+          -423,
+          423
+        ]
+      }
+    },
+    {
+      "bot": "f9_1",
+      "opponent": "f7_fixed",
+      "win": 11,
+      "timed_win": 11,
+      "net": 6329,
+      "peak": 55545,
+      "errors": 0,
+      "short": 0,
+      "pickups": 19,
+      "opp_pickups": 6,
+      "core_bonus": 1789,
+      "opp_core_bonus": 288,
+      "bounty": 650,
+      "opp_bounty": 74,
+      "holder_turns": 976,
+      "opp_holder_turns": 223,
+      "steals": 3,
+      "opp_steals": 0,
+      "loss": 1,
+      "positive_maps": 6,
+      "complete": true,
+      "margins": {
+        "293821": [
+          593,
+          -216
+        ],
+        "180419": [
+          1051,
+          562
+        ],
+        "375137": [
+          18,
+          754
+        ],
+        "692813": [
+          1507,
+          357
+        ],
+        "563887": [
+          370,
+          591
+        ],
+        "916421": [
+          264,
+          478
+        ]
+      }
+    },
+    {
+      "bot": "f9_1",
+      "opponent": "teamyycpp",
+      "win": 11,
+      "timed_win": 11,
+      "net": 10496,
+      "peak": 57897,
+      "errors": 0,
+      "short": 0,
+      "pickups": 27,
+      "opp_pickups": 3,
+      "core_bonus": 1891,
+      "opp_core_bonus": 125,
+      "bounty": 1172,
+      "opp_bounty": 24,
+      "holder_turns": 1358,
+      "opp_holder_turns": 59,
+      "steals": 1,
+      "opp_steals": 0,
+      "loss": 1,
+      "positive_maps": 6,
+      "complete": true,
+      "margins": {
+        "293821": [
+          1649,
+          281
+        ],
+        "180419": [
+          494,
+          1341
+        ],
+        "375137": [
+          1003,
+          1109
+        ],
+        "563887": [
+          35,
+          1120
+        ],
+        "692813": [
+          1613,
+          1099
+        ],
+        "916421": [
+          763,
+          -11
+        ]
+      }
+    },
+    {
+      "bot": "f9_1",
+      "opponent": "yyglm_final8",
+      "loss": 5,
+      "timed_win": 6,
+      "net": -463,
+      "peak": 66137,
+      "errors": 0,
+      "short": 0,
+      "pickups": 9,
+      "opp_pickups": 11,
+      "core_bonus": 779,
+      "opp_core_bonus": 898,
+      "bounty": 88,
+      "opp_bounty": 164,
+      "holder_turns": 450,
+      "opp_holder_turns": 533,
+      "steals": 0,
+      "opp_steals": 0,
+      "win": 5,
+      "tie": 2,
+      "negative_maps": 2,
+      "level_maps": 3,
+      "positive_maps": 1,
+      "complete": true,
+      "margins": {
+        "180419": [
+          -575,
+          236
+        ],
+        "293821": [
+          92,
+          -92
+        ],
+        "375137": [
+          0,
+          0
+        ],
+        "563887": [
+          -397,
+          1216
+        ],
+        "692813": [
+          499,
+          -1442
+        ],
+        "916421": [
+          -423,
+          423
+        ]
+      }
+    },
+    {
+      "bot": "f9_3",
+      "opponent": "f7_fixed",
+      "win": 12,
+      "timed_win": 12,
+      "net": 6206,
+      "peak": 57187,
+      "errors": 0,
+      "short": 0,
+      "pickups": 17,
+      "opp_pickups": 8,
+      "core_bonus": 1801,
+      "opp_core_bonus": 562,
+      "bounty": 688,
+      "opp_bounty": 110,
+      "holder_turns": 864,
+      "opp_holder_turns": 323,
+      "steals": 3,
+      "opp_steals": 0,
+      "positive_maps": 6,
+      "complete": true,
+      "margins": {
+        "180419": [
+          1051,
+          249
+        ],
+        "293821": [
+          593,
+          382
+        ],
+        "375137": [
+          18,
+          754
+        ],
+        "692813": [
+          668,
+          357
+        ],
+        "916421": [
+          264,
+          478
+        ],
+        "563887": [
+          801,
+          591
+        ]
+      }
+    },
+    {
+      "bot": "f9_3",
+      "opponent": "teamyycpp",
+      "win": 11,
+      "timed_win": 11,
+      "net": 9977,
+      "peak": 53211,
+      "errors": 0,
+      "short": 0,
+      "pickups": 31,
+      "opp_pickups": 3,
+      "core_bonus": 1890,
+      "opp_core_bonus": 127,
+      "bounty": 1272,
+      "opp_bounty": 64,
+      "holder_turns": 1456,
+      "opp_holder_turns": 63,
+      "steals": 0,
+      "opp_steals": 0,
+      "loss": 1,
+      "positive_maps": 6,
+      "complete": true,
+      "margins": {
+        "293821": [
+          1452,
+          281
+        ],
+        "180419": [
+          494,
+          1341
+        ],
+        "375137": [
+          857,
+          1047
+        ],
+        "563887": [
+          35,
+          663
+        ],
+        "692813": [
+          1267,
+          1099
+        ],
+        "916421": [
+          1452,
+          -11
+        ]
+      }
+    },
+    {
+      "bot": "f9_3",
+      "opponent": "yyglm_final8",
+      "loss": 5,
+      "timed_win": 7,
+      "net": 1304,
+      "peak": 69124,
+      "errors": 0,
+      "short": 0,
+      "pickups": 12,
+      "opp_pickups": 9,
+      "core_bonus": 991,
+      "opp_core_bonus": 718,
+      "bounty": 68,
+      "opp_bounty": 92,
+      "holder_turns": 573,
+      "opp_holder_turns": 450,
+      "steals": 0,
+      "opp_steals": 0,
+      "win": 5,
+      "tie": 2,
+      "level_maps": 4,
+      "positive_maps": 2,
+      "complete": true,
+      "margins": {
+        "180419": [
+          -236,
+          236
+        ],
+        "293821": [
+          92,
+          -92
+        ],
+        "375137": [
+          0,
+          0
+        ],
+        "563887": [
+          -397,
+          1334
+        ],
+        "692813": [
+          799,
+          -432
+        ],
+        "916421": [
+          -423,
+          423
+        ]
+      }
+    },
+    {
+      "bot": "yyglm_final8",
+      "opponent": "f7_fixed",
+      "win": 11,
+      "timed_win": 11,
+      "net": 6489,
+      "peak": 50452,
+      "errors": 0,
+      "short": 0,
+      "pickups": 20,
+      "opp_pickups": 8,
+      "core_bonus": 1873,
+      "opp_core_bonus": 342,
+      "bounty": 614,
+      "opp_bounty": 38,
+      "holder_turns": 1106,
+      "opp_holder_turns": 258,
+      "steals": 5,
+      "opp_steals": 0,
+      "loss": 1,
+      "positive_maps": 6,
+      "complete": true,
+      "margins": {
+        "692813": [
+          1693,
+          357
+        ],
+        "293821": [
+          593,
+          -216
+        ],
+        "180419": [
+          607,
+          554
+        ],
+        "375137": [
+          18,
+          936
+        ],
+        "563887": [
+          1134,
+          71
+        ],
+        "916421": [
+          264,
+          478
+        ]
+      }
+    },
+    {
+      "bot": "yyglm_final8",
+      "opponent": "teamyycpp",
+      "win": 11,
+      "timed_win": 11,
+      "net": 10441,
+      "peak": 57450,
+      "errors": 0,
+      "short": 0,
+      "pickups": 26,
+      "opp_pickups": 3,
+      "core_bonus": 1821,
+      "opp_core_bonus": 125,
+      "bounty": 1038,
+      "opp_bounty": 24,
+      "holder_turns": 1285,
+      "opp_holder_turns": 59,
+      "steals": 1,
+      "opp_steals": 0,
+      "loss": 1,
+      "positive_maps": 6,
+      "complete": true,
+      "margins": {
+        "180419": [
+          494,
+          1341
+        ],
+        "293821": [
+          1649,
+          281
+        ],
+        "375137": [
+          884,
+          1109
+        ],
+        "692813": [
+          1369,
+          1002
+        ],
+        "563887": [
+          440,
+          1120
+        ],
+        "916421": [
+          763,
+          -11
+        ]
+      }
+    }
+  ]
+}
