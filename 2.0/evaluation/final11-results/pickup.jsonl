@@ -1,0 +1,84 @@
+{"run": "run-43803", "turn": 135, "seat": 1, "prepared": false, "actual": "U", "actions": {"U": [0, null, null], "D": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43803", "turn": 226, "seat": 1, "prepared": false, "actual": "D", "actions": {"U": [0, null, null], "D": [0, null, null], "L": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43803", "turn": 408, "seat": 1, "prepared": false, "actual": "U", "actions": {"U": [0, null, null], "D": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43804", "turn": 120, "seat": 0, "prepared": false, "actual": "R", "actions": {"U": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43804", "turn": 211, "seat": 0, "prepared": false, "actual": "U", "actions": {"U": [1, null, null], "D": [1, null, null], "L": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43804", "turn": 302, "seat": 0, "prepared": false, "actual": "D", "actions": {"U": [1, null, null], "D": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43804", "turn": 393, "seat": 0, "prepared": false, "actual": "R", "actions": {"D": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43804", "turn": 484, "seat": 0, "prepared": false, "actual": "D", "actions": {"D": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43804", "turn": 575, "seat": 0, "prepared": false, "actual": "D", "actions": {"D": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43809", "turn": 120, "seat": 1, "prepared": true, "actual": "D", "actions": {}, "take": false, "deny": false}
+{"run": "run-43809", "turn": 210, "seat": 1, "prepared": true, "actual": "D", "actions": {}, "take": false, "deny": false}
+{"run": "run-43809", "turn": 300, "seat": 1, "prepared": true, "actual": "L", "actions": {}, "take": false, "deny": false}
+{"run": "run-43809", "turn": 390, "seat": 1, "prepared": true, "actual": "D", "actions": {}, "take": false, "deny": false}
+{"run": "run-43809", "turn": 480, "seat": 1, "prepared": true, "actual": "L", "actions": {}, "take": false, "deny": false}
+{"run": "run-43809", "turn": 570, "seat": 1, "prepared": true, "actual": "L", "actions": {}, "take": false, "deny": false}
+{"run": "run-43810", "turn": 120, "seat": 0, "prepared": true, "actual": "R", "actions": {}, "take": false, "deny": false}
+{"run": "run-43810", "turn": 302, "seat": 0, "prepared": true, "actual": "L", "actions": {}, "take": false, "deny": false}
+{"run": "run-43810", "turn": 392, "seat": 0, "prepared": true, "actual": "R", "actions": {}, "take": false, "deny": false}
+{"run": "run-43810", "turn": 482, "seat": 0, "prepared": true, "actual": "D", "actions": {}, "take": false, "deny": false}
+{"run": "run-43810", "turn": 572, "seat": 0, "prepared": true, "actual": "R", "actions": {}, "take": false, "deny": false}
+{"run": "run-43815", "turn": 126, "seat": 1, "prepared": false, "actual": "L", "actions": {"D": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43815", "turn": 308, "seat": 1, "prepared": false, "actual": "D", "actions": {"D": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43815", "turn": 500, "seat": 1, "prepared": false, "actual": "D", "actions": {"U": [0, null, null], "D": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43816", "turn": 121, "seat": 0, "prepared": false, "actual": "R", "actions": {"U": [1, null, null], "D": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43816", "turn": 212, "seat": 0, "prepared": false, "actual": "R", "actions": {"D": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43816", "turn": 303, "seat": 0, "prepared": false, "actual": "R", "actions": {"U": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43816", "turn": 396, "seat": 0, "prepared": false, "actual": "R", "actions": {"U": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43816", "turn": 487, "seat": 0, "prepared": false, "actual": "U", "actions": {"U": [1, null, null], "D": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43816", "turn": 578, "seat": 0, "prepared": false, "actual": "D", "actions": {"D": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43821", "turn": 123, "seat": 1, "prepared": false, "actual": "R", "actions": {"U": [0, null, null], "L": [0, "self_damage", null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43821", "turn": 214, "seat": 1, "prepared": false, "actual": "R", "actions": {"D": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43821", "turn": 305, "seat": 1, "prepared": false, "actual": "D", "actions": {"D": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43821", "turn": 400, "seat": 1, "prepared": false, "actual": "U", "actions": {"U": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43821", "turn": 493, "seat": 1, "prepared": false, "actual": "D", "actions": {"D": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43821", "turn": 586, "seat": 1, "prepared": false, "actual": "R", "actions": {"D": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43822", "turn": 123, "seat": 0, "prepared": false, "actual": "L", "actions": {"D": [1, null, null], "L": [1, null, null], "R": [1, "self_damage", null]}, "take": false, "deny": false}
+{"run": "run-43822", "turn": 216, "seat": 0, "prepared": false, "actual": "U", "actions": {"U": [1, null, null], "D": [1, null, null], "R": [1, "self_damage", null]}, "take": false, "deny": false}
+{"run": "run-43822", "turn": 307, "seat": 0, "prepared": false, "actual": "D", "actions": {"U": [1, null, null], "D": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43822", "turn": 402, "seat": 0, "prepared": false, "actual": "L", "actions": {"U": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43822", "turn": 499, "seat": 0, "prepared": false, "actual": "U", "actions": {"U": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43829", "turn": 226, "seat": 0, "prepared": false, "actual": "R", "actions": {"U": [1, null, null], "D": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43829", "turn": 408, "seat": 0, "prepared": false, "actual": "L", "actions": {"U": [1, null, null], "D": [1, "self_damage", null], "L": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43829", "turn": 575, "seat": 0, "prepared": false, "actual": "U", "actions": {"U": [1, null, null], "D": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43830", "turn": 121, "seat": 1, "prepared": false, "actual": "L", "actions": {"U": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43830", "turn": 214, "seat": 1, "prepared": false, "actual": "R", "actions": {"U": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43830", "turn": 488, "seat": 1, "prepared": false, "actual": "U", "actions": {"U": [0, null, null], "D": [0, null, null], "L": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43830", "turn": 579, "seat": 1, "prepared": false, "actual": "U", "actions": {"U": [0, null, null], "D": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43833", "turn": 210, "seat": 0, "prepared": true, "actual": "U", "actions": {}, "take": false, "deny": false}
+{"run": "run-43833", "turn": 301, "seat": 0, "prepared": false, "actual": "L", "actions": {"U": [1, null, null], "L": [1, null, null], "R": [1, "self_damage", null]}, "take": false, "deny": false}
+{"run": "run-43833", "turn": 484, "seat": 0, "prepared": false, "actual": "D", "actions": {"U": [1, "self_damage", null], "D": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43833", "turn": 576, "seat": 0, "prepared": false, "actual": "L", "actions": {"U": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43834", "turn": 120, "seat": 1, "prepared": true, "actual": "L", "actions": {}, "take": false, "deny": false}
+{"run": "run-43834", "turn": 391, "seat": 1, "prepared": true, "actual": "L", "actions": {}, "take": false, "deny": false}
+{"run": "run-43834", "turn": 481, "seat": 1, "prepared": false, "actual": "L", "actions": {"U": [0, null, null], "D": [0, null, null], "L": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43885", "turn": 120, "seat": 0, "prepared": false, "actual": "D", "actions": {"D": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43885", "turn": 211, "seat": 0, "prepared": false, "actual": "U", "actions": {"U": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43885", "turn": 302, "seat": 0, "prepared": false, "actual": "D", "actions": {"D": [1, null, null], "L": [1, null, null], "R": [-1, "collision", "collision"]}, "take": false, "deny": false}
+{"run": "run-43885", "turn": 579, "seat": 0, "prepared": false, "actual": "D", "actions": {"D": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43886", "turn": 120, "seat": 1, "prepared": false, "actual": "R", "actions": {"U": [0, null, null], "D": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43886", "turn": 211, "seat": 1, "prepared": false, "actual": "D", "actions": {"U": [0, null, null], "D": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43886", "turn": 393, "seat": 1, "prepared": false, "actual": "D", "actions": {"U": [0, null, null], "D": [0, null, null], "R": [0, "self_damage", null]}, "take": false, "deny": false}
+{"run": "run-43886", "turn": 487, "seat": 1, "prepared": false, "actual": "U", "actions": {"U": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43886", "turn": 578, "seat": 1, "prepared": false, "actual": "L", "actions": {"D": [0, null, null], "L": [0, null, null], "R": [-1, "collision", "collision"]}, "take": false, "deny": false}
+{"run": "run-43889", "turn": 120, "seat": 0, "prepared": false, "actual": "D", "actions": {"D": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43889", "turn": 211, "seat": 0, "prepared": true, "actual": "R", "actions": {}, "take": false, "deny": false}
+{"run": "run-43889", "turn": 301, "seat": 0, "prepared": true, "actual": "R", "actions": {}, "take": false, "deny": false}
+{"run": "run-43889", "turn": 391, "seat": 0, "prepared": true, "actual": "U", "actions": {}, "take": false, "deny": false}
+{"run": "run-43889", "turn": 481, "seat": 0, "prepared": false, "actual": "U", "actions": {"U": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43889", "turn": 572, "seat": 0, "prepared": true, "actual": "L", "actions": {}, "take": false, "deny": false}
+{"run": "run-43890", "turn": 120, "seat": 1, "prepared": true, "actual": "D", "actions": {}, "take": false, "deny": false}
+{"run": "run-43890", "turn": 210, "seat": 1, "prepared": true, "actual": "D", "actions": {}, "take": false, "deny": false}
+{"run": "run-43890", "turn": 300, "seat": 1, "prepared": true, "actual": "R", "actions": {}, "take": false, "deny": false}
+{"run": "run-43890", "turn": 534, "seat": 1, "prepared": true, "actual": "U", "actions": {}, "take": false, "deny": false}
+{"run": "run-43895", "turn": 120, "seat": 0, "prepared": false, "actual": "R", "actions": {"U": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43895", "turn": 213, "seat": 0, "prepared": false, "actual": "U", "actions": {"U": [1, null, null], "L": [1, null, null], "R": [1, "self_damage", null]}, "take": false, "deny": false}
+{"run": "run-43895", "turn": 304, "seat": 0, "prepared": false, "actual": "D", "actions": {"D": [1, null, null], "L": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43895", "turn": 397, "seat": 0, "prepared": false, "actual": "U", "actions": {"U": [1, null, null], "D": [1, null, null], "L": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43895", "turn": 488, "seat": 0, "prepared": false, "actual": "R", "actions": {"U": [1, null, null], "D": [1, null, null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43895", "turn": 579, "seat": 0, "prepared": false, "actual": "D", "actions": {"D": [1, null, null], "L": [1, "self_damage", null], "R": [1, null, null]}, "take": false, "deny": false}
+{"run": "run-43896", "turn": 121, "seat": 1, "prepared": false, "actual": "L", "actions": {"U": [0, null, null], "D": [0, null, null], "L": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43896", "turn": 214, "seat": 1, "prepared": false, "actual": "U", "actions": {"U": [0, null, null], "D": [0, null, null], "L": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43896", "turn": 311, "seat": 1, "prepared": false, "actual": "L", "actions": {"U": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43896", "turn": 403, "seat": 1, "prepared": false, "actual": "U", "actions": {"U": [0, null, null], "D": [0, null, null], "L": [0, null, null]}, "take": false, "deny": false}
+{"run": "run-43896", "turn": 494, "seat": 1, "prepared": false, "actual": "D", "actions": {"D": [0, null, null], "L": [0, null, null], "R": [0, null, null]}, "take": false, "deny": false}

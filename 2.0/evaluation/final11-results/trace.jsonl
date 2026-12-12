@@ -1,0 +1,18 @@
+{"run": 43803, "changes": [{"t": 84, "planned": "D", "resource": "D", "tactical": "D", "guard": "L", "actual": "R"}, {"t": 164, "planned": "D", "resource": "D", "tactical": "D", "guard": "U", "actual": "D"}], "agreement": 598}
+{"run": 43804, "changes": [{"t": 281, "planned": "L", "resource": "L", "tactical": "L", "guard": "U", "actual": "U"}], "agreement": 598}
+{"run": 43809, "changes": [], "agreement": 598}
+{"run": 43810, "changes": [], "agreement": 600}
+{"run": 43815, "changes": [{"t": 264, "planned": "D", "resource": "D", "tactical": "D", "guard": "L", "actual": "R"}, {"t": 452, "planned": "D", "resource": "D", "tactical": "D", "guard": "U", "actual": "D"}], "agreement": 596}
+{"run": 43816, "changes": [{"t": 361, "planned": "D", "resource": "D", "tactical": "D", "guard": "L", "actual": "L"}, {"t": 420, "planned": "L", "resource": "L", "tactical": "L", "guard": "U", "actual": "U"}], "agreement": 600}
+{"run": 43821, "changes": [{"t": 78, "planned": "L", "resource": "L", "tactical": "L", "guard": "D", "actual": "U"}], "agreement": 600}
+{"run": 43822, "changes": [{"t": 78, "planned": "L", "resource": "L", "tactical": "L", "guard": "D", "actual": "D"}, {"t": 120, "planned": "R", "resource": "R", "tactical": "R", "guard": "D", "actual": "D"}], "agreement": 600}
+{"run": 43829, "changes": [], "agreement": 600}
+{"run": 43830, "changes": [{"t": 569, "planned": "U", "resource": "U", "tactical": "U", "guard": "D", "actual": "U"}], "agreement": 600}
+{"run": 43833, "changes": [], "agreement": 600}
+{"run": 43834, "changes": [], "agreement": 597}
+{"run": 43885, "changes": [{"t": 302, "planned": "R", "resource": "R", "tactical": "R", "guard": "D", "actual": "D"}], "agreement": 600}
+{"run": 43886, "changes": [{"t": 180, "planned": "L", "resource": "L", "tactical": "L", "guard": "R", "actual": "L"}, {"t": 578, "planned": "L", "resource": "L", "tactical": "L", "guard": "R", "actual": "L"}], "agreement": 599}
+{"run": 43889, "changes": [], "agreement": 600}
+{"run": 43890, "changes": [{"t": 445, "planned": "R", "resource": "R", "tactical": "R", "guard": "U", "actual": "D"}], "agreement": 597}
+{"run": 43895, "changes": [{"t": 217, "planned": "L", "resource": "L", "tactical": "L", "guard": "D", "actual": "D"}], "agreement": 600}
+{"run": 43896, "changes": [], "agreement": 600}
