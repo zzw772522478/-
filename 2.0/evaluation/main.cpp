@@ -18,7 +18,11 @@ int main(){
     m.tiles.resize(41);
     for(auto& row:m.tiles) std::cin>>row;
     for(auto& p:m.spawn) std::cin>>p.x>>p.y;
-    m.zones.resize(3);
+    int zones=3;
+#ifdef FINAL15_DYNAMIC_WIRE
+    if (!(std::cin>>zones) || zones<0 || zones>41*41) return 2;
+#endif
+    m.zones.resize(zones);
     for(auto& z:m.zones){
         int n; std::cin>>z.marker.x>>z.marker.y>>n;
         z.cells.resize(n);
